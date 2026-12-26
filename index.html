@@ -160,7 +160,7 @@ main{max-width:1100px;margin:0 auto;padding:16px;width:100%;flex:1}
 .quiz{max-width:760px;margin:0 auto;text-align:center}
 .qtop{display:flex;justify-content:space-between;font-weight:700;font-size:20px;color:var(--sub);gap:10px;flex-wrap:wrap}
 .qtop b{color:var(--lamp);font-weight:700}
-.qcard{margin-top:10px;background:var(--panel);border:3px solid var(--line);border-radius:28px;padding:28px 20px;font-weight:700;font-size:clamp(22px,3.3vw,31px);line-height:1.45;word-break:keep-all;min-height:146px;display:flex;align-items:center;justify-content:center}
+.qcard{margin-top:10px;background:var(--panel);border:3px solid var(--line);border-radius:28px;padding:28px 20px;font-weight:700;font-size:clamp(22px,3.3vw,31px);line-height:1.45;word-break:keep-all;text-wrap:balance;min-height:146px;display:flex;align-items:center;justify-content:center}
 .ox{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
 .ox button{min-height:116px;border-radius:28px;font-weight:700;font-size:70px;line-height:1;color:#fff}
 .ox .o{background:#2f8fd6;box-shadow:0 6px 0 #1f699f}
@@ -552,8 +552,15 @@ function scopeAsk() {
   return left.length ? `<b>${left.join(' · ')}</b>, 보이나요?<small>보이면 그림에서 누르고,<br>안 보이면 「안 보여요」를 눌러요</small>` : '이 표본은 다 찾았어요<small>다른 표본도 견주어 봐요</small>';
 }
 const SPOT = [[6, 6], [484, 6], [6, 580], [484, 580]];
-/* 이름표는 가장 가까운 빈 모서리에 붙임 */
-function corner(m, k, v) { const busy = Object.entries(m).filter(([n, o]) => n !== k && o.x).map(([, o]) => o.s); v.s = [0, 1, 2, 3].filter(i => !busy.includes(i)).sort((a, b) => Math.hypot(SPOT[a][0] + 75 - v.x, SPOT[a][1] + 27 - v.y) - Math.hypot(SPOT[b][0] + 75 - v.x, SPOT[b][1] + 27 - v.y))[0]; m[k] = v; }
+/* 이름표 모서리는 선 길이의 합이 가장 짧게 나눔 → 선이 서로 엇갈리지 않음 */
+function corner(m, k, v) {
+  m[k] = v; const on = Object.values(m).filter(o => o.x); let best = [1e9];
+  (function go(i, used, sum) {
+    if (i === on.length) { if (sum < best[0]) best = [sum, used]; return; }
+    for (let c = 0; c < 4; c++) if (!used.includes(c)) go(i + 1, [...used, c], sum + Math.hypot(SPOT[c][0] + 75 - on[i].x, SPOT[c][1] + 27 - on[i].y));
+  })(0, [], 0);
+  on.forEach((o, i) => o.s = best[1][i]);
+}
 function scopeDraw(fresh) {
   const s = SAMPLES[si], m = marks[s.k];
   $$('.slide').forEach((b, i) => b.classList.toggle('on', i === si));
