@@ -1,0 +1,808 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>세포 모양 실험실 | 어게인 실험과학 수학학원</title>
+<meta name="description" content="현미경으로 본 세포를 견주고, 세포의 모양과 하는 일을 짝 맞추는 터치 활동">
+<meta property="og:title" content="세포 모양 실험실">
+<meta property="og:description" content="어게인 실험과학 수학학원 · 현미경으로 본 세포를 견주어 봐요">
+<style>
+:root{
+  --bg:#08201f; --panel:#103331; --panel2:#1a4744; --line:#2f6660;
+  --lamp:#a9e67e; --lamp-dark:#69a544; --lamp-soft:#1f4a34; --on-lamp:#0b2b1b;
+  --ink:#f3fbf6; --sub:#a9cbc2; --good:#7fe0a3; --good-bg:#154a35; --warn:#efae5a; --warn-bg:#43301a; --glow:#ffd45e;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif;font-weight:500}
+body{min-height:100vh;display:flex;flex-direction:column;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:disabled{cursor:default;opacity:.45}
+button:focus-visible{outline:4px solid #fff;outline-offset:2px}
+[hidden]{display:none!important}
+svg text{font-family:inherit;font-weight:700}
+
+header{background:var(--panel);border-bottom:3px solid var(--line);padding:10px 16px}
+.head-in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.logo{width:52px;height:52px;border-radius:16px;background:var(--bg);display:grid;place-items:center;flex:none}
+.titles{flex:1;min-width:0}
+.titles .brand{font-weight:700;font-size:16px;color:var(--sub);word-break:keep-all}
+.titles h1{margin:2px 0 0;font-weight:700;font-size:clamp(22px,3.8vw,36px);color:var(--lamp);line-height:1.2;word-break:keep-all}
+.share{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--lamp);color:var(--on-lamp);font-weight:700;font-size:21px;min-height:72px;min-width:80px;padding:0 24px;border-radius:999px;box-shadow:0 5px 0 var(--lamp-dark)}
+.share:active{transform:translateY(4px);box-shadow:0 1px 0 var(--lamp-dark)}
+
+nav{max-width:1100px;margin:14px auto 0;padding:0 16px;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;width:100%}
+.tab{position:relative;min-height:76px;border-radius:20px;background:var(--panel);color:var(--sub);font-weight:700;font-size:clamp(16px,2vw,21px);line-height:1.25;padding:8px;border:3px solid transparent;word-break:keep-all;text-wrap:balance;transition:.15s}
+.tab.on{background:var(--lamp-soft);border-color:var(--lamp);color:var(--lamp)}
+.tab .star{position:absolute;top:-8px;right:-4px;width:26px;height:26px;border-radius:50%;background:var(--lamp);color:var(--on-lamp);font-size:15px;line-height:26px;text-align:center;display:none}
+.tab.done .star{display:block;animation:pop .5s}
+
+main{max-width:1100px;margin:0 auto;padding:16px;width:100%;flex:1}
+.panel{display:none;animation:fadein .3s}
+.panel.on{display:block}
+.guide{font-weight:700;font-size:clamp(18px,2.4vw,23px);line-height:1.4;margin:4px 0 12px;display:flex;align-items:center;gap:10px;word-break:keep-all;text-wrap:balance}
+.guide .q{background:var(--lamp);color:var(--on-lamp);border-radius:12px;padding:2px 10px;font-size:.8em;flex:none}
+.guide.mid{justify-content:center}
+.msg{margin:14px auto 0;max-width:860px;min-height:72px;border-radius:20px;background:var(--panel);border:3px dashed var(--line);padding:13px 16px;font-weight:700;font-size:clamp(18px,2.2vw,22px);text-align:center;line-height:1.45;word-break:keep-all}
+.msg small,.msg{text-wrap:balance}
+.msg b{font-weight:700;color:var(--lamp)}
+.msg small{display:block;font-size:.8em;color:#c9e0d9;font-weight:500}
+.msg.good{background:var(--good-bg);border-color:var(--good);animation:pop .45s}
+.msg.warn{background:var(--warn-bg);border-color:var(--warn);animation:shake .4s}
+.msg.warn b{color:var(--warn)}
+.big-btn{scroll-margin:14px;font-weight:700;font-size:21px;min-height:68px;padding:10px 28px;border-radius:999px;background:var(--lamp);color:var(--on-lamp);box-shadow:0 5px 0 var(--lamp-dark);word-break:keep-all}
+.big-btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--lamp-dark)}
+.big-btn.alt{background:var(--panel2);color:var(--ink);box-shadow:0 5px 0 #0b2927}
+.row{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:14px}
+
+/* 1. 외울 문장 */
+.learn{max-width:860px;margin:0 auto;text-align:center}
+.sentence{background:var(--panel);border:3px solid var(--line);border-radius:28px;padding:26px 16px;font-weight:700;font-size:clamp(21px,3.2vw,30px);line-height:2.05;word-break:keep-all}
+.blank{display:inline-block;min-width:4.2em;min-height:48px;padding:0 12px;margin:0 2px;line-height:44px;border-radius:14px;background:var(--bg);border:3px dashed var(--line);color:var(--sub);font-weight:700;vertical-align:middle}
+.blank.on{border:3px solid var(--lamp);color:var(--lamp)}
+.blank.ok{background:var(--good-bg);border:3px solid var(--good);color:var(--good);opacity:1}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.opts button{min-height:72px;border-radius:20px;background:var(--panel2);font-weight:700;font-size:clamp(19px,2.4vw,24px);border:3px solid transparent;word-break:keep-all;padding:6px}
+.opts button.used{opacity:.35}
+.opts button.no{animation:shake .4s;border-color:var(--warn)}
+.whole{margin-top:14px;background:var(--lamp);color:var(--on-lamp);border-radius:28px;padding:22px 18px;font-weight:700;font-size:clamp(22px,3.2vw,31px);line-height:1.5;word-break:keep-all;animation:pop .5s}
+.whole small{display:block;font-size:.68em;margin-top:6px}
+
+/* 2. 현미경 */
+.slides{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.slide{min-height:84px;border-radius:18px;background:var(--panel);border:3px solid transparent;padding:10px 6px 8px;font-weight:700;font-size:clamp(15px,1.75vw,18px);line-height:1.25;color:var(--sub);word-break:keep-all;text-wrap:balance;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:7px}
+.slide svg{width:min(108px,86%);height:auto;flex:none}
+.slide.on{background:var(--lamp-soft);border-color:var(--lamp);color:var(--lamp)}
+.scope{display:grid;grid-template:'eye slides' auto 'eye side' 1fr / minmax(0,1.15fr) minmax(0,1fr);gap:14px 16px}
+.scope .slides{grid-area:slides}
+.scope .eye{grid-area:eye;align-self:start}
+.scope .side{grid-area:side}
+.eye{background:var(--panel);border:3px solid var(--line);border-radius:24px;padding:10px;text-align:center}
+.eye svg{display:block;width:100%;max-width:max(330px,min(540px,66vh));margin:0 auto;height:auto;cursor:pointer;touch-action:manipulation}
+.eye p{margin:6px 0 2px;font-weight:700;font-size:clamp(15px,1.8vw,18px);color:var(--sub);line-height:1.45;word-break:keep-all}
+.eye p em{font-style:normal;color:var(--ink);display:block}
+.view{animation:focusin .7s ease-out}
+.finds{display:grid;gap:10px}
+.find{background:var(--panel);border:3px solid var(--line);border-radius:18px;padding:10px 12px 10px 16px;display:flex;align-items:center;gap:10px;justify-content:space-between}
+.find div{min-width:0;font-weight:700;font-size:20px;line-height:1.3;word-break:keep-all}
+.find div small{display:block;text-wrap:balance;font-size:15px;color:var(--sub);font-weight:500}
+.find button,.find span{flex:none;min-height:52px;min-width:104px;border-radius:14px;font-weight:700;font-size:17px;display:grid;place-items:center;padding:0 12px;white-space:nowrap}
+.find button{background:var(--panel2)}
+.find span{color:var(--good)}
+.find.ok{border-color:var(--good);background:var(--good-bg)}
+.side .msg{margin-top:12px}
+
+.tables{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;align-items:start}
+.rec{background:var(--panel);border:3px solid var(--line);border-radius:22px;padding:14px 12px}
+.rec h2{margin:0 4px 10px;font-weight:700;font-size:clamp(17px,2vw,20px);line-height:1.4;word-break:keep-all}
+.rec h2 small{display:block;color:var(--sub);font-size:.8em;font-weight:500}
+.rec table{width:100%;border-collapse:separate;border-spacing:0 6px;table-layout:fixed}
+.rec th{font-weight:700;font-size:16px;color:var(--sub);padding:4px 2px;line-height:1.25;word-break:keep-all}
+.rec th:first-child{width:31%}
+.rec tbody th{text-align:left;color:var(--ink);font-size:18px;padding-left:4px}
+.rec tbody th small{display:block;font-size:13px;color:var(--sub);font-weight:500}
+.rec td{padding:0 3px}
+.yn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:var(--bg);border-radius:14px;padding:4px}
+.yn button{min-height:48px;border-radius:999px;font-weight:700;font-size:16px;padding:0;white-space:nowrap;border:3px solid transparent;color:var(--ink);background:var(--panel2)}
+.yn button:disabled{opacity:.3}
+.yn button.yes{border-color:var(--glow);color:var(--glow);background:none;opacity:1}
+.yn button.no{animation:shake .4s;color:var(--warn)}
+.count{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:8px 4px 0;font-weight:700;font-size:17px;word-break:keep-all}
+.count .yn{grid-template-columns:repeat(3,58px)}
+
+/* 3. 하는 일 */
+.seats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.seat{border-radius:18px;background:var(--panel);border:3px solid transparent;padding:7px 8px;display:grid;grid-template:'pic no' 1fr 'pic jb' auto 'pic nm' 1fr / 72px minmax(0,1fr);align-items:center;justify-items:center;column-gap:4px;font-weight:700;min-width:0}
+.seat svg{grid-area:pic;width:100%;height:auto;aspect-ratio:1}
+.seat .no{grid-area:no}.seat .jb{grid-area:jb}.seat .nm{grid-area:nm}
+.seat .no{font-size:15px;color:var(--sub);line-height:1.2}
+.seat .nm{font-size:clamp(12.5px,1.9vw,18px);line-height:1.25;min-height:1.25em;white-space:nowrap}
+.seat .jb{font-size:clamp(15px,2vw,19px);line-height:1.2;color:var(--glow);white-space:nowrap}
+.seat.on{background:var(--lamp-soft);border-color:var(--lamp)}
+.seat.ok{background:var(--good-bg)}
+.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;margin-top:14px;align-items:center}
+.big{background:var(--panel);border:3px solid var(--line);border-radius:24px;padding:12px;text-align:center}
+.big svg{width:100%;max-width:330px;height:auto;aspect-ratio:1;display:block;margin:0 auto}
+.big .shape{font-weight:700;font-size:clamp(18px,2.2vw,22px);margin-top:8px;word-break:keep-all}
+.big .tag{display:inline-block;margin-top:6px;background:var(--glow);color:#3a2a00;border-radius:12px;padding:3px 16px;font-weight:700;font-size:clamp(19px,2.3vw,23px);animation:pop .45s}
+.jobs{display:grid;gap:8px}
+.jobs button{min-height:52px;border-radius:18px;background:var(--panel2);font-weight:700;font-size:clamp(18px,2.1vw,21px);text-align:left;padding:8px 18px;border:3px solid transparent;word-break:keep-all;line-height:1.3}
+.jobs button i{font-style:normal;color:var(--lamp);margin-right:10px}
+.jobs button.right{background:var(--good-bg);border-color:var(--good);opacity:1}
+.jobs button.no{animation:shake .4s;border-color:var(--warn)}
+
+/* 4. 줄 세우기 */
+.lines{display:grid;gap:12px}
+.line{background:var(--panel);border:3px solid var(--line);border-radius:22px;padding:10px 12px;display:grid;grid-template-columns:4.6em minmax(0,1fr);align-items:center;gap:6px}
+.line h2{margin:0;text-align:center;line-height:1.3;word-break:keep-all;text-wrap:balance;font-size:clamp(17px,2vw,20px);font-weight:700;color:var(--sub)}
+.slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}
+.slot{position:relative;min-height:84px;min-width:0;border-radius:16px;border:3px dashed var(--line);background:var(--bg);font-weight:700;padding:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--sub);font-size:22px;transition:background .2s,border-color .2s}
+.slot:not(:last-child)::after{content:"";position:absolute;right:-19px;top:50%;width:0;height:0;margin-top:-8px;border:8px solid transparent;border-left:11px solid var(--sub);border-right:0}
+.slot.over{border-color:var(--lamp);background:var(--lamp-soft)}
+.slots.ready .slot:not(.ok){border-color:var(--lamp)}
+.slot.ok{border:3px solid var(--good);background:var(--good-bg);color:var(--ink);opacity:1;animation:pop .45s}
+.slot .st{font-size:14px;color:var(--good);line-height:1.2;margin-bottom:3px}
+.slot .tx{font-size:clamp(15px,1.75vw,18px);line-height:1.25;word-break:keep-all;text-align:center}
+.card small{display:block;font-size:.78em;font-weight:500;line-height:1.25;margin-top:2px}
+.slot.lit{background:var(--glow);border-color:#fff1bd;color:#3a2a00;box-shadow:0 0 22px rgba(255,212,94,.55)}
+.slot.lit .st{color:#6b4c00;font-size:16px}
+.slot.no{animation:shake .4s;border-color:var(--warn)}
+.desk{display:flex;flex-direction:column}
+.desk .msg{width:100%}
+.tray{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px}
+.card{min-height:72px;min-width:0;border-radius:16px;background:#f4f8ec;color:#143028;font-weight:700;font-size:clamp(15px,1.75vw,18px);line-height:1.25;padding:8px 6px;word-break:keep-all;border:3px solid #cddfb8;touch-action:none;cursor:grab}
+.card.on{border-color:var(--glow);box-shadow:0 0 0 4px var(--glow)}
+.card.lift{opacity:.3}
+.card.gone{visibility:hidden}
+.ghost{position:fixed;left:0;top:0;z-index:55;pointer-events:none;margin:0;box-shadow:0 12px 24px rgba(0,0,0,.45);opacity:.96}
+
+/* 5. OX */
+.quiz{max-width:760px;margin:0 auto;text-align:center}
+.qtop{display:flex;justify-content:space-between;font-weight:700;font-size:20px;color:var(--sub);gap:10px;flex-wrap:wrap}
+.qtop b{color:var(--lamp);font-weight:700}
+.qcard{margin-top:10px;background:var(--panel);border:3px solid var(--line);border-radius:28px;padding:28px 20px;font-weight:700;font-size:clamp(22px,3.3vw,31px);line-height:1.45;word-break:keep-all;min-height:146px;display:flex;align-items:center;justify-content:center}
+.ox{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.ox button{min-height:116px;border-radius:28px;font-weight:700;font-size:70px;line-height:1;color:#fff}
+.ox .o{background:#2f8fd6;box-shadow:0 6px 0 #1f699f}
+.ox .x{background:#dd5a55;box-shadow:0 6px 0 #a83c38}
+.ox button:active{transform:translateY(4px);box-shadow:none}
+.ox button:disabled{opacity:.35}
+.ox button.pick{opacity:1}
+
+footer{margin-top:24px;background:#041413;color:#fff;text-align:center;padding:20px 16px 26px;font-weight:700;font-size:18px;line-height:1.6;word-break:keep-all}
+footer span{white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,40px);opacity:0;background:var(--lamp);color:var(--on-lamp);font-weight:700;font-size:20px;padding:14px 26px;border-radius:999px;z-index:70;transition:.25s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+.finale{position:fixed;inset:0;z-index:58;background:rgba(2,16,15,.76);display:grid;place-items:center;padding:16px;animation:fadein .3s}
+.finale-card{background:var(--panel);border:3px solid var(--lamp);border-radius:30px;padding:26px 24px 22px;text-align:center;max-width:520px;width:100%;box-shadow:0 12px 30px rgba(0,0,0,.4);animation:pop .55s}
+.finale-card h2{margin:10px 0 6px;font-weight:700;font-size:clamp(26px,4.2vw,36px);color:var(--lamp);line-height:1.3;word-break:keep-all}
+.finale-card .path{font-weight:700;font-size:19px;line-height:1.5;color:var(--ink);margin-bottom:18px;word-break:keep-all}
+
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}}
+@keyframes focusin{from{filter:blur(9px)}to{filter:blur(0)}}
+@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+@media (max-width:900px){
+  .seat{padding:7px 1px;grid-template:'no' 'pic' 'jb' 'nm' / minmax(0,1fr);row-gap:2px}
+  .seat svg{width:min(84px,92%)}
+}
+@media (max-width:820px){
+  .tables{grid-template-columns:1fr}
+  .rec{max-width:620px;margin:0 auto;width:100%}
+}
+@media (max-width:700px){
+  .scope{grid-template:'slides' 'eye' 'side' / minmax(0,1fr)}
+  .work{grid-template-columns:minmax(0,1fr)}
+  .finds{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .find{flex-direction:column;padding:10px 6px 6px;text-align:center;gap:6px;border-radius:16px}
+  .find div{font-size:18px}
+  .find div small{font-size:13px;min-height:2.5em;line-height:1.25}
+  .find button,.find span{min-width:0;width:100%;min-height:48px;font-size:16px;padding:0 4px}
+  .lines{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .line{padding:10px 8px;border-radius:18px;display:block}
+  .line h2{margin:0 0 8px}
+  .slots{grid-template-columns:minmax(0,1fr);gap:18px}
+  .slot{min-height:64px;padding:4px}
+  .slot:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-17px;margin:0 0 0 -7px;border:7px solid transparent;border-top:10px solid var(--sub);border-bottom:0}
+  .desk{flex-direction:column-reverse}
+  .desk .msg{min-height:92px}
+  .tray{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .card{min-height:56px;padding:5px 6px}
+  .card.gone{display:none}
+  .big svg{max-width:250px}
+}
+@media (max-width:560px){
+  nav{grid-template-columns:repeat(4,1fr);gap:8px}
+  .tab{font-size:16px;min-height:60px;padding:6px 4px;border-radius:16px}
+  .tab:nth-child(-n+3){grid-column:span 2}
+  .share{font-size:16px;min-height:56px;min-width:56px;padding:0 13px;gap:5px}
+  .share svg{width:18px;height:18px}
+  .logo{width:44px;height:44px}
+  .titles .brand{font-size:13px}
+  .big-btn{font-size:19px;padding:10px 20px;min-height:60px}
+  .ox button{min-height:96px}
+  .opts button{min-height:60px}
+  .sentence{line-height:58px;padding:16px 10px}
+  .rec{padding:12px 8px}
+  .rec th:first-child{width:27%}
+  #t3 .yn{grid-template-columns:1fr}
+  .qtop{font-size:18px}
+  footer{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="head-in">
+    <div class="logo" aria-hidden="true">
+      <svg width="38" height="38" viewBox="0 0 38 38"><rect x="3" y="6" width="32" height="26" rx="5" fill="#e6f5d3" stroke="#6fae4d" stroke-width="4"/><g fill="#4aa544"><circle cx="11" cy="13" r="2.6"/><circle cx="19" cy="12" r="2.6"/><circle cx="28" cy="14" r="2.6"/><circle cx="10" cy="25" r="2.6"/><circle cx="27" cy="25" r="2.6"/></g><circle cx="19" cy="21" r="4.4" fill="#c5304a"/></svg>
+    </div>
+    <div class="titles">
+      <div class="brand">어게인 실험과학 수학학원</div>
+      <h1>세포 모양 실험실</h1>
+    </div>
+    <button class="share" id="share" aria-label="공유하기">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0b2b1b" stroke-width="2.6" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+      <span>공유하기</span>
+    </button>
+  </div>
+</header>
+
+<nav id="tabs">
+  <button class="tab on" data-h="memorize">외울 문장<span class="star">✓</span></button>
+  <button class="tab" data-h="compare">현미경으로 견주기<span class="star">✓</span></button>
+  <button class="tab" data-h="job">이 세포는 무슨 일을 할까<span class="star">✓</span></button>
+  <button class="tab" data-h="order">줄 세우기<span class="star">✓</span></button>
+  <button class="tab" data-h="ox">OX 퀴즈<span class="star">✓</span></button>
+</nav>
+
+<main>
+  <!-- 1. 외울 문장 -->
+  <section class="panel on" id="p0">
+    <div class="learn">
+      <div class="guide mid"><span class="q">외울 문장</span>빈칸에 알맞은 낱말을 골라요</div>
+      <div class="sentence" id="sent"></div>
+      <div class="opts" id="opts"></div>
+      <div class="msg" id="m0">색이 켜진 빈칸부터 채워 보세요</div>
+      <div class="whole" id="whole" hidden>세포벽 : 식물 세포의 바깥을 둘러싸 모양을 지키는 단단한 벽<small>소리 내어 세 번 읽어요</small></div>
+      <div class="row"><button class="big-btn alt" id="lagain" hidden>처음부터 다시 ↺</button></div>
+    </div>
+  </section>
+
+  <!-- 2. 현미경으로 견주기 -->
+  <section class="panel" id="p1">
+    <div class="guide"><span class="q">해 보기</span>표본을 바꿔 가며 세포벽 · 엽록체 · 핵을 찾아 눌러요</div>
+    <div class="scope">
+      <div class="slides" id="slides"></div>
+      <div class="eye">
+        <svg id="scope" viewBox="0 0 640 640" role="img" aria-label="현미경으로 본 세포"></svg>
+        <p id="cap"></p>
+      </div>
+      <div class="side">
+        <div class="finds" id="finds"></div>
+        <div class="msg" id="m1"></div>
+      </div>
+    </div>
+    <div class="tables">
+      <div class="rec">
+        <h2>② 두 세포에서 찾아 ○ 해요<small>잎의 핵은 ③을 한 다음에 ○ 해요</small></h2>
+        <table id="t2"></table>
+        <div class="count"><span>잎 세포에만 있는 것은 모두</span><span class="yn" id="cnt"><button data-c="1">1가지</button><button data-c="2">2가지</button><button data-c="3">3가지</button></span></div>
+      </div>
+      <div class="rec">
+        <h2>③ 같은 잎 반쪽끼리 견주어 ○ 해요</h2>
+        <table id="t3"></table>
+      </div>
+    </div>
+    <div class="msg" id="m1b">현미경으로 본 대로 표에 ○ 해요</div>
+  </section>
+
+  <!-- 3. 이 세포는 무슨 일을 할까 -->
+  <section class="panel" id="p2">
+    <div class="guide"><span class="q">해 보기</span>모양을 보고, 이 세포가 하는 일을 골라요</div>
+    <div class="seats" id="seats"></div>
+    <div class="work">
+      <div class="big"><svg id="bigCell" viewBox="0 0 200 200" role="img" aria-label="세포 그림"></svg><div class="shape" id="shape"></div><div class="tag" id="tag" hidden></div></div>
+      <div>
+        <div class="jobs" id="jobs"></div>
+        <div class="msg" id="m2"></div>
+        <div class="row"><button class="big-btn" id="jnext" hidden>다음 세포 ▶</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 줄 세우기 -->
+  <section class="panel" id="p3">
+    <div class="guide"><span class="q">해 보기</span>카드를 세포부터 차례로 세워요. 끌어다 놓거나, 카드를 누르고 칸을 눌러요</div>
+    <div class="lines" id="lines"></div>
+    <div class="desk">
+      <div class="tray" id="tray"></div>
+      <div class="msg" id="m3">카드 한 장을 골라 보세요</div>
+    </div>
+    <div class="row"><button class="big-btn alt" id="oagain">처음부터 다시 ↺</button></div>
+  </section>
+
+  <!-- 5. OX 퀴즈 -->
+  <section class="panel" id="p4">
+    <div class="quiz">
+      <div class="qtop"><span id="qnum">1 / 5</span><span>맞힌 문제 <b id="score">0</b>개</span></div>
+      <div class="qcard" id="qtext"></div>
+      <div class="ox"><button class="o" data-a="O" aria-label="O">O</button><button class="x" data-a="X" aria-label="X">X</button></div>
+      <div class="msg" id="m4"></div>
+      <div class="row"><button class="big-btn" id="next" hidden>다음 문제 ▶</button></div>
+    </div>
+  </section>
+</main>
+
+<footer><span>어게인 실험과학 수학학원</span> · <span>교육문의 010.2976.5774</span></footer>
+
+<div class="finale" id="finale" hidden>
+  <div class="finale-card">
+    <svg width="84" height="84" viewBox="0 0 38 38"><rect x="3" y="6" width="32" height="26" rx="5" fill="#e6f5d3" stroke="#6fae4d" stroke-width="4"/><g fill="#4aa544"><circle cx="11" cy="13" r="2.6"/><circle cx="19" cy="12" r="2.6"/><circle cx="28" cy="14" r="2.6"/><circle cx="10" cy="25" r="2.6"/><circle cx="27" cy="25" r="2.6"/></g><circle cx="19" cy="21" r="4.4" fill="#c5304a"/></svg>
+    <h2>다섯 가지 활동을<br>모두 해냈어요</h2>
+    <div class="path">세포벽 : 식물 세포의 바깥을 둘러싸 모양을 지키는 단단한 벽</div>
+    <button class="big-btn" id="finaleClose">닫기</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<canvas id="fx"></canvas>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+
+/* ---------- 소리 ---------- */
+let ac;
+function audio() { return ac = ac || new (window.AudioContext || window.webkitAudioContext)(); }
+function tone(f, d = .15, type = 'sine', at = 0, v = .18) {
+  try {
+    const a = audio(), t = a.currentTime + at, o = a.createOscillator(), g = a.createGain();
+    o.type = type; o.frequency.value = f;
+    g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d);
+    o.connect(g).connect(a.destination); o.start(t); o.stop(t + d);
+  } catch (e) {}
+}
+const sfx = {
+  pop: () => { tone(520, .09, 'triangle'); tone(780, .1, 'triangle', .06); },
+  good: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, .25, 'triangle', i * .09)),
+  boing: () => { tone(330, .12, 'sine', 0, .12); tone(262, .22, 'sine', .1, .12); },
+  chime: () => [1047, 1319, 1568, 2093].forEach((f, i) => tone(f, 1.4, 'sine', i * .18, .09))
+};
+addEventListener('pointerdown', () => { try { audio().resume(); } catch (e) {} }, { once: true });
+
+/* ---------- 색종이 · 반짝이 ---------- */
+const cv = $('#fx'), cx = cv.getContext('2d'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+let parts = [], running = false, last = 0;
+const COLORS = ['#a9e67e', '#eaf7dc', '#ffd45e', '#8cc4ff', '#ff8a94'];
+function resize() { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; }
+addEventListener('resize', resize); resize();
+function burst(x, y, n = 80, star = false) {
+  if (calm.matches) return;
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * Math.PI * 2, sp = (star ? 3 : 5) + Math.random() * (star ? 4 : 9);
+    parts.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - (star ? 1 : 6), r: Math.random() * 6.28, vr: (Math.random() - .5) * .3,
+      s: 6 + Math.random() * 6, c: COLORS[i % COLORS.length], life: star ? 45 : 140, star });
+  }
+  if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); }
+}
+function confetti() { burst(innerWidth * .5, innerHeight * .4, 60); }
+function sparkleAt(el) { const r = el.getBoundingClientRect(); if (!r.width) return; burst(r.left + r.width / 2, r.top + r.height / 2, 18, true); }
+function drawStar(s) { cx.beginPath(); for (let i = 0; i < 10; i++) { const rr = i % 2 ? s / 2.4 : s, a = i * Math.PI / 5; cx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } cx.fill(); }
+function loop() {
+  const k = devicePixelRatio, now = performance.now(), n = Math.max(1, Math.round((now - last) / 16.7)); last = now;
+  cx.clearRect(0, 0, cv.width, cv.height);
+  parts = parts.filter(p => (p.life -= n) > 0);
+  for (const p of parts) {
+    for (let i = 0; i < n; i++) { p.vy += p.star ? .12 : .25; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr; }
+    cx.save(); cx.translate(p.x * k, p.y * k); cx.rotate(p.r); cx.globalAlpha = Math.min(1, p.life / 30); cx.fillStyle = p.c;
+    if (p.star) drawStar(p.s * k); else cx.fillRect(-p.s * k / 2, -p.s * k / 4, p.s * k, p.s * k / 2);
+    cx.restore();
+  }
+  if (parts.length) requestAnimationFrame(loop); else { running = false; cx.clearRect(0, 0, cv.width, cv.height); }
+}
+
+/* ---------- 공통 ---------- */
+function say(el, text, kind = '') { el.className = 'msg'; void el.offsetWidth; if (kind) el.classList.add(kind); el.innerHTML = text; }
+function shake(el) { el.classList.remove('no'); void el.offsetWidth; el.classList.add('no'); setTimeout(() => el.classList.remove('no'), 600); sfx.boing(); }
+function reveal(el) { setTimeout(() => el.scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' }), 60); }
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2000); }
+function mix(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function seeded(s) { return () => (s = s * 16807 % 2147483647) / 2147483647; }
+let finaleShown = false;
+function done(i) {
+  const t = $$('.tab')[i];
+  if (t.classList.contains('done')) return;
+  t.classList.add('done'); sfx.good(); sparkleAt(t); confetti();
+  if (!finaleShown && $$('.tab.done').length === 5) { finaleShown = true; setTimeout(finale, 1600); }
+}
+function finale() { $('#finale').hidden = false; sfx.chime(); confetti(); }
+$('#finaleClose').onclick = () => { $('#finale').hidden = true; sfx.pop(); };
+
+$('#share').onclick = async () => {
+  const url = location.href.split('#')[0];
+  if (navigator.share) { try { await navigator.share({ title: '세포 모양 실험실', text: '어게인 실험과학 수학학원 · 세포 모양 실험실', url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(url); }
+  catch (e) { const ta = document.createElement('textarea'); ta.value = url; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+  toast('주소가 복사됐어요');
+};
+
+function openTab(i, sound = true) {
+  $$('.tab').forEach((x, k) => x.classList.toggle('on', k === i));
+  $$('.panel').forEach((p, k) => p.classList.toggle('on', k === i));
+  if (sound) sfx.pop();
+}
+$$('.tab').forEach((t, i) => t.onclick = () => { openTab(i); history.replaceState(null, '', '#' + t.dataset.h); });
+function fromHash() { const i = $$('.tab').findIndex(t => t.dataset.h === location.hash.slice(1)); if (i >= 0) openTab(i, false); }
+addEventListener('hashchange', fromHash); fromHash();
+
+/* ---------- 1. 외울 문장 ---------- */
+const BL = ['바깥', '모양', '단단한'];
+const LHINT = {
+  '안쪽': '세포벽이 세포의 어느 쪽에 있었는지, 칸을 나누던 굵은 선을 떠올려 봐요',
+  '색깔': '초록색은 엽록체의 색이에요. 세포벽이 지키는 것은 무엇일까요?',
+  '말랑한': '나무 책상을 두드려 보면 어떤 느낌인가요?'
+};
+let filled, cur;
+function lStart() {
+  filled = [false, false, false]; cur = 0;
+  $('#opts').innerHTML = ['바깥', '안쪽', '모양', '색깔', '단단한', '말랑한'].map(w => `<button>${w}</button>`).join('');
+  $$('#opts button').forEach(b => b.onclick = () => lPick(b));
+  $('#opts').hidden = false; $('#whole').hidden = $('#lagain').hidden = true;
+  say($('#m0'), '색이 켜진 빈칸부터 채워 보세요'); lDraw();
+}
+function lDraw() {
+  const b = i => `<button class="blank ${filled[i] ? 'ok' : i === cur ? 'on' : ''}" data-i="${i}" ${filled[i] ? 'disabled' : ''} aria-label="${filled[i] ? BL[i] : i + 1 + '번 빈칸'}">${filled[i] ? BL[i] : '?'}</button>`;
+  $('#sent').innerHTML = `세포벽 : 식물 세포의 ${b(0)}을 둘러싸 ${b(1)}을 지키는 ${b(2)} 벽`;
+  $$('#sent .blank').forEach(x => x.onclick = () => { cur = +x.dataset.i; sfx.pop(); lDraw(); });
+}
+function lPick(b) {
+  const w = b.textContent;
+  if (w !== BL[cur]) {
+    shake(b);
+    say($('#m0'), BL.includes(w) ? `「${w}」은 다른 빈칸에 들어가요<small>색이 켜진 빈칸의 앞뒤 글을 다시 읽어 봐요</small>` : `다시 골라 봐요<small>${LHINT[w]}</small>`, 'warn');
+    return;
+  }
+  filled[cur] = true; b.disabled = true; b.classList.add('used'); sfx.pop(); sparkleAt($$('#sent .blank')[cur]);
+  cur = filled.indexOf(false); lDraw();
+  if (cur < 0) {
+    say($('#m0'), '빈칸 세 개를 모두 채웠어요', 'good');
+    $('#opts').hidden = true; $('#whole').hidden = $('#lagain').hidden = false; done(0);
+  } else say($('#m0'), `맞아요! <b>${w}</b>`, 'good');
+}
+$('#lagain').onclick = () => { sfx.pop(); lStart(); };
+lStart();
+
+/* ---------- 2. 현미경으로 견주기 ---------- */
+const R = 290, C = 320, TH = -6 * Math.PI / 180;
+const rot = (x, y, a) => [C + (x - C) * Math.cos(a) - (y - C) * Math.sin(a), C + (x - C) * Math.sin(a) + (y - C) * Math.cos(a)];
+
+/* 입안 세포 : 납작하고 테두리가 제각각 */
+const mouth = (() => {
+  const rnd = seeded(4127);
+  return [[196, 176, 96], [412, 148, 88], [318, 336, 92], [116, 374, 84], [520, 322, 92], [236, 520, 92], [446, 508, 88]].map(([x, y, r]) => {
+    const n = 7 + Math.floor(rnd() * 3), a0 = rnd() * 6.28, pts = [];
+    for (let i = 0; i < n; i++) { const a = a0 + (i + (rnd() - .5) * .5) / n * 6.283, k = r * (.78 + rnd() * .3); pts.push([x + Math.cos(a) * k * 1.06, y + Math.sin(a) * k * .94]); }
+    let d = `M${pts[0].map(v => v.toFixed(1))}`; const poly = [];
+    for (let i = 0; i < n; i++) {
+      const p = j => pts[(i + j + n) % n], [a, b, c, e] = [p(-1), p(0), p(1), p(2)], t = .15;
+      const c1 = [b[0] + (c[0] - a[0]) * t, b[1] + (c[1] - a[1]) * t], c2 = [c[0] - (e[0] - b[0]) * t, c[1] - (e[1] - b[1]) * t];
+      d += `C${[...c1, ...c2, ...c].map(v => v.toFixed(1))}`;
+      for (let s = 0; s < 1; s += .125) { const u = 1 - s; poly.push([0, 1].map(k => u * u * u * b[k] + 3 * u * u * s * c1[k] + 3 * u * s * s * c2[k] + s * s * s * c[k])); }
+    }
+    const dots = []; for (let i = 0; i < 16; i++) { const a = rnd() * 6.28, q = r * (.25 + rnd() * .42); dots.push([x + Math.cos(a) * q, y + Math.sin(a) * q, 1.4 + rnd() * 1.6]); }
+    const fa = rnd() * 6.28, fold = `M${x + Math.cos(fa) * r * .62} ${y + Math.sin(fa) * r * .62}Q${x + Math.cos(fa + .5) * r * .42} ${y + Math.sin(fa + .5) * r * .42} ${x + Math.cos(fa + 1.1) * r * .6} ${y + Math.sin(fa + 1.1) * r * .6}`;
+    return { d: d + 'Z', poly, dots, fold, nx: x + (rnd() - .5) * 26, ny: y + (rnd() - .5) * 22, na: rnd() * 180 };
+  });
+})();
+/* 검정말잎 : 벽돌처럼 나란한 긴 네모 칸. 그대로와 물들임이 같은 칸을 씀 */
+const leaf = (() => {
+  const rnd = seeded(90210), H = 86, out = [];
+  for (let r = 0; r < 9; r++) {
+    let x = -150 - rnd() * 60 - (r % 2) * 95; const y = -54 + r * H;
+    while (x < 720) {
+      const w = 186 + rnd() * 48, c = { x, y, w, h: H, chl: [] };
+      c.nx = x + w * (.28 + rnd() * .44); c.ny = y + (rnd() < .5 ? 29 : H - 29);
+      for (let i = 0; i < 260 && c.chl.length < 23; i++) {
+        const px = x + 17 + rnd() * (w - 34), py = y + 16 + rnd() * (H - 32), edge = Math.min(px - x, x + w - px, py - y, y + H - py);
+        if (edge > 24 && rnd() > .22) continue;
+        if (Math.hypot(px - c.nx, py - c.ny) < 23 || c.chl.some(q => Math.hypot(px - q[0], py - q[1]) < 15.5)) continue;
+        c.chl.push([px, py, 7 + rnd() * 1.6, rnd() * 180]);
+      }
+      out.push(c); x += w;
+    }
+  }
+  return out;
+})();
+const f1 = v => v.toFixed(1);
+function drawMouth() {
+  return `<rect width="640" height="640" fill="#f3f6f4"/>` + mouth.map(c => `<path d="${c.d}" fill="#c3dcf2" fill-opacity=".72" stroke="#7da9d0" stroke-width="2"/><path d="${c.fold}" fill="none" stroke="#9dc0df" stroke-width="1.6" stroke-linecap="round"/>${c.dots.map(q => `<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="${f1(q[2])}" fill="#8fb6da"/>`).join('')}<ellipse cx="${f1(c.nx)}" cy="${f1(c.ny)}" rx="15" ry="12.5" transform="rotate(${f1(c.na)} ${f1(c.nx)} ${f1(c.ny)})" fill="#1f3f9e" stroke="#16307c" stroke-width="1.5"/>`).join('');
+}
+function drawLeaf(dyed) {
+  const wall = dyed ? '#7f9160' : '#5c8c49', mid = dyed ? '#aab98c' : '#8fbb78', inn = dyed ? '#f7efe4' : '#edf6dd', ch = dyed ? '#8fbf7c' : '#3f9f3b', chs = dyed ? '#76a765' : '#2c7d2d';
+  let g = `<rect width="640" height="640" fill="${wall}"/><g transform="rotate(-6 320 320)"><rect x="-200" y="-100" width="1040" height="860" fill="${wall}"/>`;
+  for (const c of leaf) {
+    if (c.x > 690 || c.x + c.w < -50 || c.y > 690 || c.y + c.h < -50) continue;
+    g += `<path d="M${f1(c.x)} ${c.y}h${f1(c.w)}M${f1(c.x)} ${c.y}v${c.h}" stroke="${mid}" stroke-width="2" fill="none"/><rect x="${f1(c.x + 5.5)}" y="${c.y + 5.5}" width="${f1(c.w - 11)}" height="${c.h - 11}" rx="9" fill="${inn}"/>`;
+    g += `<g fill="${ch}" stroke="${chs}" stroke-width="1.3">${c.chl.map(q => `<ellipse cx="${f1(q[0])}" cy="${f1(q[1])}" rx="${f1(q[2])}" ry="${f1(q[2] * .78)}" transform="rotate(${f1(q[3])} ${f1(q[0])} ${f1(q[1])})"/>`).join('')}</g>`;
+    if (dyed) g += `<circle cx="${f1(c.nx)}" cy="${f1(c.ny)}" r="13.5" fill="#c92f49" stroke="#97182f" stroke-width="2"/>`;
+  }
+  return g + '</g>';
+}
+const SAMPLES = [
+  { k: 'mouth', name: '내 입안 세포', thumb: '#7fb0e2', cap: '광학현미경 400배 · 메틸렌블루로 물들임', art: drawMouth(), has: { wall: false, chl: false, nuc: true } },
+  { k: 'plain', name: '검정말잎 그대로', thumb: '#5fae4c', cap: '포켓 현미경 250배 · 물들이지 않음', art: drawLeaf(false), has: { wall: true, chl: true, nuc: false } },
+  { k: 'dyed', name: '검정말잎 물들임', thumb: '#c98a72', cap: '포켓 현미경 250배 · 아세트산 카민으로 물들임<em>실제로는 엽록체에 가려 핵이 잘 안 보일 때도 있어요</em>', art: drawLeaf(true), has: { wall: true, chl: true, nuc: true } }
+];
+const PARTS = { wall: ['세포벽', '칸을 나누는 굵은 선'], chl: ['엽록체', '초록 알갱이'], nuc: ['핵', '물든 점'] };
+const FOUND = {
+  mouth: { nuc: '<b>핵</b>을 찾았어요<small>메틸렌블루로 물들어 진한 파란 점으로 보여요</small>', wall: '맞아요. <b>세포벽이 없어요</b><small>가는 테두리만 있고, 세포마다 모양이 제각각이에요</small>', chl: '맞아요. <b>엽록체가 없어요</b><small>초록 알갱이가 하나도 없어요</small>' },
+  plain: { wall: '<b>세포벽</b>을 찾았어요<small>굵은 선이 칸을 나누어, 네모 칸이 벽돌처럼 나란해요</small>', chl: '<b>엽록체</b>를 찾았어요<small>물들이지 않아도 원래 초록색이에요</small>', nuc: '맞아요. 핵은 <b>물들이지 않아 안 보여요</b><small>없는 것이 아니에요. 「검정말잎 물들임」을 눌러 봐요</small>' },
+  dyed: { wall: '<b>세포벽</b>을 찾았어요<small>물들이기 전과 칸 모양이 같아요</small>', chl: '<b>엽록체</b>를 찾았어요<small>염색액 때문에 초록색이 조금 옅어졌어요</small>', nuc: '<b>핵</b>을 찾았어요<small>아세트산 카민으로 물들어 붉은 점으로 보여요</small>' }
+};
+const LOOK = { wall: '칸과 칸 사이의 굵은 선을 눌러 봐요', chl: '칸 속의 초록 알갱이를 눌러 봐요', nuc: { mouth: '세포 가운데쯤의 진한 파란 점을 눌러 봐요', dyed: '칸 속의 붉은 점을 눌러 봐요' } };
+const marks = { mouth: {}, plain: {}, dyed: {} };
+let si = 0;
+$('#slides').innerHTML = SAMPLES.map(s => `<button class="slide"><svg viewBox="0 0 108 34" aria-hidden="true"><rect x="1" y="1" width="106" height="32" rx="5" fill="#dff0f2" stroke="#fff" stroke-width="2"/><rect x="38" y="4" width="32" height="26" rx="3" fill="#f7fcfc" stroke="#a9c9cd" stroke-width="1.5"/><ellipse cx="54" cy="17" rx="10" ry="7.5" fill="${s.thumb}"/><path d="M8 11h18M8 17h13" stroke="#8fb3b8" stroke-width="2.4" stroke-linecap="round"/></svg>${s.name}</button>`).join('');
+$$('.slide').forEach((b, i) => b.onclick = () => { si = i; sfx.pop(); scopeDraw(true); say($('#m1'), scopeAsk()); });
+function scopeAsk() {
+  const s = SAMPLES[si], left = Object.keys(PARTS).filter(k => !marks[s.k][k]).map(k => PARTS[k][0]);
+  return left.length ? `<b>${left.join(' · ')}</b>, 보이나요?<small>보이면 그림에서 누르고,<br>안 보이면 「안 보여요」를 눌러요</small>` : '이 표본은 다 찾았어요<small>다른 표본도 견주어 봐요</small>';
+}
+const SPOT = [[6, 6], [484, 6], [6, 580], [484, 580]];
+/* 이름표는 가장 가까운 빈 모서리에 붙임 */
+function corner(m, k, v) { const busy = Object.entries(m).filter(([n, o]) => n !== k && o.x).map(([, o]) => o.s); v.s = [0, 1, 2, 3].filter(i => !busy.includes(i)).sort((a, b) => Math.hypot(SPOT[a][0] + 75 - v.x, SPOT[a][1] + 27 - v.y) - Math.hypot(SPOT[b][0] + 75 - v.x, SPOT[b][1] + 27 - v.y))[0]; m[k] = v; }
+function scopeDraw(fresh) {
+  const s = SAMPLES[si], m = marks[s.k];
+  $$('.slide').forEach((b, i) => b.classList.toggle('on', i === si));
+  if (fresh) {
+    $('#scope').innerHTML = `<defs><clipPath id="lens"><circle cx="320" cy="320" r="${R}"/></clipPath><radialGradient id="vig"><stop offset=".78" stop-color="#0a1f1e" stop-opacity="0"/><stop offset="1" stop-color="#0a1f1e" stop-opacity=".34"/></radialGradient></defs><circle cx="320" cy="320" r="${R + 14}" fill="#04100f"/><g clip-path="url(#lens)"><g class="view">${s.art}</g><circle cx="320" cy="320" r="${R}" fill="url(#vig)"/></g><circle cx="320" cy="320" r="${R + 7}" fill="none" stroke="#3a5f5b" stroke-width="5"/><g id="marks"></g>`;
+    $('#cap').innerHTML = s.cap;
+  }
+  $('#marks').innerHTML = Object.entries(m).filter(([, v]) => v.x).map(([k, v]) => {
+    const [px, py] = SPOT[v.s], cxp = px + 75, cyp = py + 27, L = Math.hypot(v.x - cxp, v.y - cyp), rr = k === 'nuc' ? 22 : 15, ex = v.x - (v.x - cxp) / L * rr, ey = v.y - (v.y - cyp) / L * rr;
+    return `<g fill="none" stroke-linecap="round"><path d="M${cxp} ${cyp}L${f1(ex)} ${f1(ey)}" stroke="#0b2b1b" stroke-width="7"/><circle cx="${f1(v.x)}" cy="${f1(v.y)}" r="${rr}" stroke="#0b2b1b" stroke-width="8"/><path d="M${cxp} ${cyp}L${f1(ex)} ${f1(ey)}" stroke="#ffd45e" stroke-width="3.5"/><circle cx="${f1(v.x)}" cy="${f1(v.y)}" r="${rr}" stroke="#ffd45e" stroke-width="4"/></g><rect x="${px}" y="${py}" width="150" height="54" rx="16" fill="#ffd45e" stroke="#0b2b1b" stroke-width="4"/><text x="${cxp}" y="${py + 38}" text-anchor="middle" font-size="31" fill="#3a2a00">${k === 'mem' ? '세포막' : PARTS[k][0]}</text>`;
+  }).join('');
+  $('#finds').innerHTML = Object.entries(PARTS).map(([k, [n, sub]]) => `<div class="find ${m[k] ? 'ok' : ''}"><div>${n}<small>${sub}</small></div>${m[k] ? `<span>${m[k].x ? '찾았어요 ✓' : '안 보여요 ✓'}</span>` : `<button data-k="${k}" aria-label="${n} 안 보여요">안 보여요</button>`}</div>`).join('');
+  $$('#finds button').forEach(b => b.onclick = () => {
+    const k = b.dataset.k;
+    if (s.has[k]) { shake(b); const h = LOOK[k]; say($('#m1'), `다시 찾아봐요. <b>${PARTS[k][0]}</b>${k === 'chl' ? '가' : '이'} 보여요<small>${h[s.k] || h}</small>`, 'warn'); return; }
+    m[k] = { none: true }; sfx.good(); scopeDraw(); say($('#m1'), FOUND[s.k][k], 'good');
+  });
+}
+const segDist = (x, y, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy || 1))), qx = a[0] + t * dx, qy = a[1] + t * dy; return [Math.hypot(x - qx, y - qy), qx, qy]; };
+function hitMouth(x, y) {
+  for (const c of mouth) if (Math.hypot(x - c.nx, y - c.ny) < 32) return { k: 'nuc', x: c.nx, y: c.ny };
+  let best = [1e9], inside = false;
+  for (const { poly: p } of mouth) {
+    let odd = false;
+    for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
+      const d = segDist(x, y, p[j], p[i]); if (d[0] < best[0]) best = d;
+      if ((p[i][1] > y) !== (p[j][1] > y) && x < (p[j][0] - p[i][0]) * (y - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) odd = !odd;
+    }
+    inside = inside || odd;
+  }
+  if (best[0] < 15) return { k: 'mem', x: best[1], y: best[2] };
+  return { k: inside ? 'in' : 'out' };
+}
+function hitLeaf(gx, gy, dyed) {
+  const [x, y] = rot(gx, gy, -TH), c = leaf.find(c => x >= c.x && x < c.x + c.w && y >= c.y && y < c.y + c.h);
+  if (!c) return { k: 'in' };
+  const at = (k, px, py) => { const [a, b] = rot(px, py, TH); return { k, x: a, y: b }; };
+  if (dyed && Math.hypot(x - c.nx, y - c.ny) < 24) return at('nuc', c.nx, c.ny);
+  let q = null, qd = 1e9; for (const p of c.chl) { const d = Math.hypot(x - p[0], y - p[1]); if (d < qd) { qd = d; q = p; } }
+  const W = [[x - c.x, c.x, y], [c.x + c.w - x, c.x + c.w, y], [y - c.y, x, c.y], [c.y + c.h - y, x, c.y + c.h]].sort((a, b) => a[0] - b[0])[0];
+  if (qd < 9) return at('chl', q[0], q[1]);
+  if (W[0] < 15) return at('wall', W[1], W[2]);
+  if (qd < 24) return at('chl', q[0], q[1]);
+  return { k: 'in' };
+}
+$('#scope').addEventListener('click', e => {
+  const svg = $('#scope'), p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+  if (Math.hypot(p.x - C, p.y - C) > R) return;
+  const s = SAMPLES[si], m = marks[s.k], h = s.k === 'mouth' ? hitMouth(p.x, p.y) : hitLeaf(p.x, p.y, s.k === 'dyed');
+  if (h.k === 'mem') { corner(m, 'mem', h); sfx.pop(); scopeDraw(); say($('#m1'), '가는 테두리는 <b>세포막</b> 자리예요<small>잎 세포에서 칸을 나누는 굵은 선과 굵기를 견주어 봐요</small>'); return; }
+  if (PARTS[h.k]) { const first = !m[h.k]; corner(m, h.k, h); first ? sfx.good() : sfx.pop(); if (first) burst(e.clientX, e.clientY, 14, true); scopeDraw(); say($('#m1'), FOUND[s.k][h.k], 'good'); return; }
+  sfx.pop();
+  say($('#m1'), h.k === 'out' ? '여기는 세포가 없는 빈 곳이에요<small>세포를 눌러 봐요</small>' : `여기는 세포 속이에요<small>${s.k === 'mouth' ? '옅은 파랑으로 물들었어요. 더 진한 점을 찾아봐요' : '선이나 알갱이를 눌러 봐요'}</small>`);
+});
+
+/* 기록표 : 교재 7쪽 ② · ③ */
+const REC = {
+  t2: { head: ['찾을 것', '내 입안 세포', '검정말잎 세포'], w: ['있음', '없음'], rows: [['wall', '없음', '있음'], ['chl', '없음', '있음'], ['nuc', '있음', '있음']],
+    tip: { wall1: '입안 세포의 테두리는 가늘어요. 칸을 나누는 굵은 선인지 잎 세포와 견주어 봐요', wall2: '검정말잎의 칸과 칸 사이를 다시 봐요', chl1: '입안 세포에 초록 알갱이가 있는지 다시 봐요', chl2: '검정말잎의 칸 속을 다시 봐요', nuc1: '입안 세포 속 진한 파란 점을 다시 봐요', nuc2: '「검정말잎 물들임」을 봐요. 물든 점이 있나요?' } },
+  t3: { head: ['찾을 것', '잎 그대로', '잎 물들임'], w: ['보임', '안 보임'], rows: [['chl', '보임', '보임'], ['nuc', '안 보임', '보임']],
+    tip: { chl1: '「검정말잎 그대로」의 칸 속을 다시 봐요', chl2: '색이 조금 옅어져도 알갱이가 보이는지 다시 봐요', nuc1: '「검정말잎 그대로」에 물든 점이 있는지 다시 봐요', nuc2: '「검정말잎 물들임」에서 붉은 점을 찾아봐요' } }
+};
+let recOk = 0; const REC_ALL = 11;
+for (const [id, T] of Object.entries(REC)) {
+  $('#' + id).innerHTML = `<thead><tr>${T.head.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${T.rows.map(r => `<tr><th scope="row">${PARTS[r[0]][0]}<small>${PARTS[r[0]][1]}</small></th>${[1, 2].map(c => `<td><div class="yn" data-a="${r[c]}" data-t="${r[0]}${c}">${T.w.map(w => `<button>${w}</button>`).join('')}</div></td>`).join('')}</tr>`).join('')}</tbody>`;
+  $$(`#${id} .yn button`).forEach(b => b.onclick = () => recPick(b, b.textContent === b.parentNode.dataset.a, T.tip[b.parentNode.dataset.t]));
+}
+$$('#cnt button').forEach(b => b.onclick = () => recPick(b, b.dataset.c === '2', '표에서 입안 세포는 없음, 잎 세포는 있음인 줄을 세어 봐요', '맞아요. <b>세포벽 · 엽록체</b> 2가지예요'));
+function recPick(b, ok, tip, yes) {
+  if (!ok) { shake(b); say($('#m1b'), `다시 견주어 봐요<small>${tip}</small>`, 'warn'); return; }
+  b.classList.add('yes'); [...b.parentNode.children].forEach(x => x.disabled = true); recOk++; sfx.pop(); sparkleAt(b);
+  if (recOk === REC_ALL) { say($('#m1b'), '기록표를 다 채웠어요<br>입안 세포는 모양이 <b>제각각이고</b>, <b>세포벽</b>이 없다.', 'good'); done(1); }
+  else say($('#m1b'), yes || `맞아요! <b>${b.textContent}</b>`, 'good');
+}
+scopeDraw(true); say($('#m1'), scopeAsk());
+
+/* ---------- 3. 이 세포는 무슨 일을 할까 ---------- */
+const JOBS = [['㉠', '오므라들어 힘을 낸다'], ['㉡', '산소를 나른다'], ['㉢', '잎의 기공을 여닫는다'], ['㉣', '신호를 받아 전한다'], ['㉤', '몸을 덮어 지킨다']];
+const field = (bg, inner) => `<circle cx="100" cy="100" r="99" fill="#04100f"/><g clip-path="url(#dish)"><rect width="200" height="200" fill="${bg}"/>${inner}</g><circle cx="100" cy="100" r="95" fill="none" stroke="#3a5f5b" stroke-width="3"/>`;
+const artNerve = () => {
+  const c = '#8d62b8', br = (d, w) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  return field('#f6f1fa', '<g transform="translate(15 17) scale(.83)">' + [
+    br('M68 66C60 50 50 42 38 26', 5), br('M52 46C44 46 36 46 26 50', 2.6), br('M45 36C47 28 48 22 47 12', 2.4), br('M38 26C32 22 26 20 20 22', 2),
+    br('M74 62C78 48 86 40 92 22', 4.6), br('M83 44C92 40 98 38 108 38', 2.4), br('M89 30C86 24 84 18 84 10', 2),
+    br('M58 76C44 78 34 80 14 82', 4.8), br('M38 79C32 86 26 92 20 102', 2.5), br('M27 81C22 77 18 72 12 70', 2),
+    br('M64 88C58 100 52 108 46 126', 4.4), br('M55 104C46 106 40 110 32 118', 2.4), br('M49 116C54 124 56 130 56 140', 2.2),
+    br('M84 66C94 62 102 60 116 62', 3.8), br('M102 60C108 54 112 52 120 46', 2.2),
+    br('M82 82C104 92 112 112 128 126S150 142 156 152', 5), br('M156 152C164 154 170 154 182 150', 2.8), br('M156 152C160 162 162 170 162 184', 2.8), br('M156 152C166 162 172 166 182 172', 2.8), br('M119 117C126 114 132 112 140 104', 2.2),
+    `<path d="M56 60C64 52 78 52 86 60C94 70 92 82 84 88C74 96 62 94 56 86C48 78 48 68 56 60Z" fill="${c}"/><circle cx="71" cy="74" r="9.5" fill="#d9c3ee"/><circle cx="71" cy="74" r="3.6" fill="#53307c"/>`,
+    ...[[140, 74], [154, 96], [96, 150], [120, 172], [70, 160], [150, 40], [28, 146]].map(p => `<ellipse cx="${p[0]}" cy="${p[1]}" rx="3.4" ry="2.8" fill="#c8b2dd"/>`)
+  ].join('') + '</g>');
+};
+const artBlood = () => field('#fdf6ee', [[42, 48], [88, 34], [134, 42], [168, 74], [64, 88], [112, 82], [26, 100], [150, 116], [92, 128], [46, 140], [128, 160], [82, 172], [176, 136]].map(([x, y], i) => `<ellipse cx="${x}" cy="${y}" rx="${21 + i % 3 * .6}" ry="${20.4 - i % 2 * .7}" fill="url(#rbc)" stroke="#c9504f" stroke-width="1.2"/>`).join(''));
+const artSkin = () => {
+  const rnd = seeded(77), L = [[34, 9, 62, 0], [43, 11, 54, 1], [54, 13, 47, 1], [67, 16, 40, 1], [83, 19, 34, 1], [102, 22, 29, 1], [124, 25, 24, 1], [149, 30, 19, 1]];
+  let g = '<rect y="176" width="200" height="30" fill="#f7dcd9"/>';
+  L.forEach(([y, h, w, n], i) => {
+    let x = -rnd() * w;
+    while (x < 200) {
+      const ww = w * (.86 + rnd() * .28), wob = Math.sin((x + ww / 2) / 30) * 3, cy = y + wob;
+      g += `<rect x="${f1(x)}" y="${f1(cy)}" width="${f1(ww)}" height="${h + 1}" rx="${Math.min(h / 2, 7)}" fill="${i === 0 ? '#eab0bd' : i < 3 ? '#f1c3ce' : '#f4cfd9'}" stroke="#c98399" stroke-width="1"/>`;
+      if (n) g += `<ellipse cx="${f1(x + ww / 2)}" cy="${f1(cy + h / 2 + .5)}" rx="${f1(i < 3 ? 6.5 : Math.min(6, ww * .27))}" ry="${f1(i < 3 ? 2.2 + i * .4 : Math.min(h * .27, 7.5))}" fill="#7d4c9e"/>`;
+      x += ww;
+    }
+  });
+  return field('#fdf8f4', g);
+};
+const artMuscle = () => {
+  let g = '<g transform="rotate(-24 100 100)">';
+  for (let r = 0; r < 14; r++) for (let k = -1; k < 3; k++) {
+    const y = -22 + r * 18.5, x = -70 + k * 142 + (r % 2) * 71 + (r % 3) * 6;
+    g += `<path d="M${x} ${y}C${x + 40} ${y - 11} ${x + 108} ${y - 11} ${x + 148} ${y}C${x + 108} ${y + 11} ${x + 40} ${y + 11} ${x} ${y}Z" fill="${(r + k) % 2 ? '#eea3a8' : '#e8949c'}" stroke="#bf5f6e" stroke-width="1.2"/><ellipse cx="${x + 74}" cy="${y}" rx="11" ry="3.8" fill="#74407f"/>`;
+  }
+  return field('#fdeeee', g + '</g>');
+};
+const artGuard = () => {
+  const wall = '#8fb07a', half = '<path d="M100 40C64 42 46 72 46 100S64 158 100 160C94 146 84 124 84 100S94 54 100 40Z" fill="#cfe8b2" stroke="#5f8f4c" stroke-width="3.4" stroke-linejoin="round"/>' + [[80, 57], [68, 68], [60, 82], [73, 84], [57, 98], [71, 101], [60, 115], [74, 117], [69, 131], [82, 142]].map(p => `<ellipse cx="${p[0]}" cy="${p[1]}" rx="5.6" ry="4.7" fill="#41a03d" stroke="#2c7d2d" stroke-width="1"/>`).join('');
+  return field('#eef5e2', `<g fill="none" stroke="${wall}" stroke-width="3"><path d="M100 40V-4M100 160V204M46 100L30 100M154 100H170M30 100L12 62M30 100L12 138M170 100L188 62M170 100L188 138M12 62L-4 60M12 138L-4 140M188 62L204 60M188 138L204 140M12 62L28 14M188 62L172 14M12 138L28 186M188 138L172 186"/></g><path d="M100 40C94 54 84 76 84 100S94 146 100 160C106 146 116 124 116 100S106 54 100 40Z" fill="#23403a"/>${half}<g transform="translate(200 0) scale(-1 1)">${half}</g>`);
+};
+const CELLS = [
+  { name: '신경세포', a: 3, shape: '가지처럼 길게 뻗음', art: artNerve(), why: '길게 뻗은 모양이라 먼 곳까지 신호를 전하기 좋아요', no: '가지처럼 길게 뻗은 모양은 무엇을 멀리 보내기에 좋을까요?' },
+  { name: '적혈구', a: 1, shape: '가운데가 옅은 둥근 원반', art: artBlood(), why: '핏속을 돌며 산소를 날라요. 사람 적혈구는 둥글고 핵이 없어요', no: '핏속에 떠서 온몸을 도는 세포예요. 무엇을 나를까요?' },
+  { name: '상피세포', a: 4, shape: '얇은 층으로 겹겹이', art: artSkin(), why: '겹겹이 쌓여 몸의 겉을 빈틈없이 덮어요', no: '겹겹이 쌓인 층은 몸의 어디에 있으면 좋을까요?' },
+  { name: '근육세포', a: 0, shape: '가늘고 긺', art: artMuscle(), why: '가늘고 길어서 오므라들며 힘을 내기 좋아요', no: '가늘고 긴 세포가 짧아지면 무슨 일이 생길까요?' },
+  { name: '공변세포', a: 2, shape: '반달 두 개가 마주 봄', art: artGuard(), why: '반달 모양 두 세포가 가운데 기공을 열고 닫아요', no: '마주 본 반달 두 개 사이에 구멍이 있어요. 초록 알갱이도 보이지요?' }
+];
+document.body.insertAdjacentHTML('beforeend', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="dish"><circle cx="100" cy="100" r="94"/></clipPath><radialGradient id="rbc"><stop offset="0" stop-color="#fbd6cd"/><stop offset=".3" stop-color="#f6bdb3"/><stop offset=".68" stop-color="#e36f6c"/><stop offset="1" stop-color="#db5f5d"/></radialGradient>${CELLS.map((c, i) => `<symbol id="cell${i}" viewBox="0 0 200 200">${c.art}</symbol>`).join('')}</defs></svg>`);
+let ji = 0, jDone = [], jMiss = [];
+function jStart() { ji = 0; jDone = CELLS.map(() => false); jMiss = CELLS.map(() => false); jDraw(); }
+function jDraw() {
+  const c = CELLS[ji];
+  $('#seats').innerHTML = CELLS.map((x, i) => `<button class="seat ${i === ji ? 'on' : ''} ${jDone[i] ? 'ok' : ''}" aria-label="${i + 1}번 자리"><span class="no">${i + 1}</span><svg viewBox="0 0 200 200"><use href="#cell${i}"/></svg><span class="jb">( ${jDone[i] ? JOBS[x.a][0] : '&nbsp;&nbsp;'} )</span><span class="nm">${jDone[i] ? x.name : ''}</span></button>`).join('');
+  $$('#seats .seat').forEach((b, i) => b.onclick = () => { ji = i; sfx.pop(); jDraw(); });
+  $('#bigCell').innerHTML = `<use href="#cell${ji}"/>`; $('#shape').textContent = c.shape;
+  $('#tag').hidden = !jDone[ji]; $('#tag').textContent = c.name;
+  $('#jobs').innerHTML = JOBS.map(([k, t], i) => { const used = CELLS.some((x, n) => x.a === i && jDone[n]); return `<button data-i="${i}" class="${jDone[ji] && c.a === i ? 'right' : ''}" ${used || jDone[ji] ? 'disabled' : ''}><i>${k}</i>${t}</button>`; }).join('');
+  $$('#jobs button').forEach(b => b.onclick = () => jPick(b));
+  const all = jDone.every(Boolean);
+  $('#jnext').hidden = !jDone[ji]; $('#jnext').textContent = all ? '처음부터 다시 ↺' : '다음 세포 ▶';
+  say($('#m2'), jDone[ji] ? c.why : `${ji + 1}번 세포는 무슨 일을 할까요?`);
+}
+function jPick(b) {
+  const c = CELLS[ji];
+  if (+b.dataset.i !== c.a) { jMiss[ji] = true; shake(b); say($('#m2'), `모양을 다시 봐요<small>${c.no}</small>`, 'warn'); return; }
+  jDone[ji] = true; jDraw(); sfx.good(); sparkleAt($('#tag')); reveal($('#jnext'));
+  if (jDone.every(Boolean)) {
+    say($('#m2'), `다섯 세포의 짝을 모두 맞혔어요<br>세포는 저마다 <b>하는 일</b>에 알맞은 모양이다.<small>한 번에 맞힌 세포는 모두 ${jMiss.filter(x => !x).length}가지예요</small>`, 'good'); done(2);
+  } else say($('#m2'), `이름은 <b>${c.name}</b>예요` + `<small>${c.why}</small>`, 'good');
+}
+$('#jnext').onclick = () => {
+  sfx.pop();
+  if (jDone.every(Boolean)) { jStart(); return; }
+  do ji = (ji + 1) % CELLS.length; while (jDone[ji]);
+  jDraw();
+};
+jStart();
+
+/* ---------- 4. 줄 세우기 ---------- */
+const LINES = [
+  { t: '토끼 줄', c: [['세포', '토끼의 상피세포'], ['조직', '토끼의 상피조직'], ['기관', '콩팥'], ['기관계', '배설계', '오줌을 만들고 내보내는 기관들'], ['동물', '토끼']], lit: 3 },
+  { t: '동백나무 줄', c: [['세포', '동백나무의 표피세포'], ['조직', '동백나무의 표피조직'], ['조직계', '동백나무의 표피조직계', '잎과 줄기의 겉을 덮는 조직들'], ['기관', '동백잎'], ['식물', '동백나무']], lit: 2 }
+];
+const face = c => c[1] + (c[2] ? `<small>${c[2]}</small>` : '');
+let sel = null, placed = 0, drag = null, dropAt = -1e9;
+function oStart() {
+  sel = null; placed = 0; $('#tray').hidden = false;
+  $('#lines').innerHTML = LINES.map((L, l) => `<div class="line"><h2>${L.t}</h2><div class="slots">${L.c.map((_, i) => `<button class="slot" data-l="${l}" data-i="${i}" aria-label="${L.t} ${i + 1}번 칸">${i + 1}</button>`).join('')}</div></div>`).join('');
+  $('#tray').innerHTML = mix(LINES.flatMap((L, l) => L.c.map((c, i) => [l, i, c]))).map(([l, i, c]) => `<button class="card" data-l="${l}" data-i="${i}">${face(c)}</button>`).join('');
+  $$('.slot').forEach(s => s.onclick = () => { if (s.classList.contains('ok')) return; if (!sel) { sfx.pop(); say($('#m3'), '먼저 카드 한 장을 눌러요'); return; } place(sel, s); });
+  $$('.card').forEach(c => { c.onclick = e => { if (e.timeStamp - dropAt < 60) return; pick(sel === c ? null : c); sfx.pop(); }; c.addEventListener('pointerdown', dragStart); c.addEventListener('contextmenu', e => e.preventDefault()); });
+  say($('#m3'), '카드 한 장을 골라 보세요');
+}
+function pick(c) {
+  sel = c; $$('.card').forEach(x => x.classList.toggle('on', x === c)); $$('.slots').forEach(x => x.classList.toggle('ready', !!c));
+  say($('#m3'), c ? `<b>${LINES[c.dataset.l].c[c.dataset.i][1]}</b>, 어느 칸에 놓을까요?` : '카드 한 장을 골라 보세요');
+}
+function place(card, slot) {
+  const l = +card.dataset.l, i = +card.dataset.i, sl = +slot.dataset.l, s = +slot.dataset.i, c = LINES[l].c[i];
+  if (l !== sl) { shake(slot); say($('#m3'), `이 카드는 <b>${LINES[l].t}</b>에 세워요`, 'warn'); return; }
+  if (i !== s) {
+    shake(slot);
+    const near = c[0] === '조직계' ? '조직계는 조직들이 모인 것이에요. 식물에서는 기관보다 앞이에요' : c[0] === '기관계' ? '기관계는 기관들이 모인 것이에요. 기관 바로 뒤에 와요' : c[0] === '기관' ? (l ? '동백잎은 기관이에요. 식물에서는 조직계가 모여 기관이 돼요' : '콩팥은 기관이에요. 동물에서는 여러 조직이 모여 기관이 돼요') : c[0] === '조직' ? '비슷한 세포가 모여 조직이 돼요' : c[0] === '세포' ? '세포는 줄의 맨 처음이에요' : '다 모이면 맨 끝에 무엇이 될까요?';
+    say($('#m3'), `이 줄이 맞아요. 자리를 다시 골라 봐요<small>${near}</small>`, 'warn'); return;
+  }
+  const lit = LINES[l].lit === i;
+  card.classList.add('gone'); if (sel) pick(null);
+  slot.classList.remove('no'); slot.classList.add('ok'); if (lit) slot.classList.add('lit');
+  slot.disabled = true; slot.innerHTML = `<span class="st">${c[0]}</span><span class="tx">${c[1]}</span>`;
+  placed++; lit ? sfx.good() : sfx.pop(); sparkleAt(slot);
+  if (placed === 10) { $('#tray').hidden = true; say($('#m3'), '두 줄을 모두 세웠어요<br>동물은 기관이 모여 <b>기관계</b>를, 식물은 조직이 모여 <b>조직계</b>를 이룬다', 'good'); done(3); return; }
+  say($('#m3'), lit ? (l ? '<b>조직계</b> 자리에 색이 켜졌어요<small>식물에서 서로 관련된 일을 하는 조직들이 모인 것이에요</small>' : '<b>기관계</b> 자리에 색이 켜졌어요<small>동물에서 서로 관련된 일을 하는 기관들이 모인 것이에요</small>') : `맞아요! <b>${c[1]}</b>`, 'good');
+}
+function dragStart(e) { if (e.button || drag) return; drag = { c: e.currentTarget, id: e.pointerId, x: e.clientX, y: e.clientY, px: e.clientX, py: e.clientY, g: null }; }
+function slotAt(x, y) { const el = document.elementFromPoint(x, y), s = el && el.closest('.slot'); return s && !s.classList.contains('ok') ? s : null; }
+function dragPaint() { if (!drag || !drag.g) return; drag.g.style.transform = `translate(${drag.px - drag.ox}px,${drag.py - drag.oy}px) rotate(-2deg)`; const s = slotAt(drag.px, drag.py); $$('.slot').forEach(x => x.classList.toggle('over', x === s)); }
+function dragRoll() { if (!drag || !drag.g) return; const v = drag.py < 70 ? -9 : drag.py > innerHeight - 70 ? 9 : 0; if (v) { scrollBy(0, v); dragPaint(); } requestAnimationFrame(dragRoll); }
+addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  drag.px = e.clientX; drag.py = e.clientY;
+  if (!drag.g) {
+    if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 8) return;
+    const r = drag.c.getBoundingClientRect(); drag.ox = drag.x - r.left; drag.oy = drag.y - r.top;
+    drag.g = drag.c.cloneNode(true); drag.g.className = 'card ghost'; drag.g.style.width = r.width + 'px'; drag.g.style.height = r.height + 'px'; document.body.appendChild(drag.g);
+    drag.c.classList.add('lift'); requestAnimationFrame(dragRoll);
+  }
+  dragPaint();
+});
+function dragEnd(e, drop) {
+  if (!drag || e.pointerId !== drag.id) return;
+  const d = drag; drag = null; if (!d.g) return;
+  d.g.remove(); d.c.classList.remove('lift'); $$('.slot').forEach(x => x.classList.remove('over'));
+  dropAt = e.timeStamp;
+  const s = drop && slotAt(e.clientX, e.clientY); if (s) place(d.c, s);
+}
+addEventListener('pointerup', e => dragEnd(e, true)); addEventListener('pointercancel', e => dragEnd(e, false));
+$('#oagain').onclick = () => { sfx.pop(); oStart(); };
+oStart();
+
+/* ---------- 5. OX 퀴즈 (교재 16쪽) ---------- */
+const QS = [
+  { q: '검정말잎 세포에는 세포벽이 있고, 입안 세포에는 세포벽이 없다.', a: 'O', why: '동물 세포인 입안 세포에는 가는 테두리만 있어요' },
+  { q: '엽록체는 아세트산 카민으로 물들여야 초록색으로 보인다.', a: 'X', why: '엽록체는 원래 초록색이에요' },
+  { q: '식물은 조직이 모여 조직계를 이룬다.', a: 'O', why: '식물은 조직 → 조직계 → 기관 차례로 모여요' },
+  { q: '동물에서 기관계는 기관보다 앞 단계이다.', a: 'X', why: '기관이 모여 기관계가 돼요' },
+  { q: '세포벽이 있는 식물 세포는 모두 네모 모양이다.', a: 'X', why: '세포벽은 그 세포의 모양을 지켜요. 사시나무 잎의 겉세포는 퍼즐 조각 모양이에요' }
+];
+let qi = 0, score = 0;
+function showQ() {
+  $('#qnum').textContent = `${qi + 1} / ${QS.length}`; $('#qtext').textContent = QS[qi].q; $('#score').textContent = score;
+  $$('.ox button').forEach(b => { b.disabled = false; b.classList.remove('pick'); }); $('#next').hidden = true;
+  say($('#m4'), '맞으면 O, 틀리면 X를 눌러요');
+}
+$$('.ox button').forEach(b => b.onclick = () => {
+  const Q = QS[qi], ok = b.dataset.a === Q.a;
+  $$('.ox button').forEach(x => x.disabled = true); b.classList.add('pick');
+  if (ok) { score++; $('#score').textContent = score; sfx.good(); sparkleAt(b); say($('#m4'), `맞았어요! 정답은 <b>${Q.a}</b><small>${Q.why}</small>`, 'good'); }
+  else { sfx.boing(); say($('#m4'), `아쉬워요. 정답은 <b>${Q.a}</b><small>${Q.why}</small>`, 'warn'); }
+  $('#next').hidden = false; reveal($('#next')); $('#next').textContent = qi < QS.length - 1 ? '다음 문제 ▶' : '결과 보기 ▶';
+});
+$('#next').onclick = () => {
+  sfx.pop();
+  if (qi >= QS.length) { qi = 0; score = 0; showQ(); return; }
+  if (++qi < QS.length) { showQ(); return; }
+  $('#qtext').textContent = `5문제 가운데 ${score}문제를 맞혔어요`; $$('.ox button').forEach(x => { x.disabled = true; x.classList.remove('pick'); });
+  if (score === QS.length) { say($('#m4'), '모두 맞혔어요!', 'good'); done(4); }
+  else say($('#m4'), '다시 풀면 모두 맞힐 수 있어요');
+  $('#next').textContent = '다시 풀기 ↺';
+};
+showQ();
+</script>
+</body>
+</html>
