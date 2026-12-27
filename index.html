@@ -293,7 +293,7 @@ footer span{white-space:nowrap}
         <div class="count"><span>잎 세포에만 있는 것은 모두</span><span class="yn" id="cnt"><button data-c="1">1가지</button><button data-c="2">2가지</button><button data-c="3">3가지</button></span></div>
       </div>
       <div class="rec">
-        <h2>③ 같은 잎 반쪽끼리 견주어 ○ 해요</h2>
+        <h2>③ 같은 줄기의 잎 두 장을 견주어 ○ 해요</h2>
         <table id="t3"></table>
       </div>
     </div>
@@ -521,7 +521,7 @@ function drawMouth() {
   return `<rect width="640" height="640" fill="#f3f6f4"/>` + mouth.map(c => `<path d="${c.d}" fill="#c3dcf2" fill-opacity=".72" stroke="#7da9d0" stroke-width="2"/><path d="${c.fold}" fill="none" stroke="#9dc0df" stroke-width="1.6" stroke-linecap="round"/>${c.dots.map(q => `<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="${f1(q[2])}" fill="#8fb6da"/>`).join('')}<ellipse cx="${f1(c.nx)}" cy="${f1(c.ny)}" rx="15" ry="12.5" transform="rotate(${f1(c.na)} ${f1(c.nx)} ${f1(c.ny)})" fill="#1f3f9e" stroke="#16307c" stroke-width="1.5"/>`).join('');
 }
 function drawLeaf(dyed) {
-  const wall = dyed ? '#7f9160' : '#5c8c49', mid = dyed ? '#aab98c' : '#8fbb78', inn = dyed ? '#f7efe4' : '#edf6dd', ch = dyed ? '#8fbf7c' : '#3f9f3b', chs = dyed ? '#76a765' : '#2c7d2d';
+  const wall = dyed ? '#a58468' : '#5c8c49', mid = dyed ? '#cbb096' : '#8fbb78', inn = dyed ? '#f7ede2' : '#edf6dd', ch = dyed ? '#ead9bf' : '#3f9f3b', chs = dyed ? '#cdb592' : '#2c7d2d';
   let g = `<rect width="640" height="640" fill="${wall}"/><g transform="rotate(-6 320 320)"><rect x="-200" y="-100" width="1040" height="860" fill="${wall}"/>`;
   for (const c of leaf) {
     if (c.x > 690 || c.x + c.w < -50 || c.y > 690 || c.y + c.h < -50) continue;
@@ -533,14 +533,14 @@ function drawLeaf(dyed) {
 }
 const SAMPLES = [
   { k: 'mouth', name: '내 입안 세포', thumb: '#7fb0e2', cap: '광학현미경 400배 · 메틸렌블루로 물들임', art: drawMouth(), has: { wall: false, chl: false, nuc: true } },
-  { k: 'plain', name: '검정말잎 그대로', thumb: '#5fae4c', cap: '포켓 현미경 250배 · 물들이지 않음', art: drawLeaf(false), has: { wall: true, chl: true, nuc: false } },
-  { k: 'dyed', name: '검정말잎 물들임', thumb: '#c98a72', cap: '포켓 현미경 250배 · 아세트산 카민으로 물들임<em>실제로는 엽록체에 가려 핵이 잘 안 보일 때도 있어요</em>', art: drawLeaf(true), has: { wall: true, chl: true, nuc: true } }
+  { k: 'plain', name: '검정말잎 그대로', thumb: '#5fae4c', cap: '광학현미경 · 물들이지 않음', art: drawLeaf(false), has: { wall: true, chl: true, nuc: false } },
+  { k: 'dyed', name: '검정말잎 물들임', thumb: '#c98a72', cap: '광학현미경 · 아세트산 카민에 2시간 담금<em>물이 덜 들면 붉은 점이 잘 안 보일 때도 있어요</em>', art: drawLeaf(true), has: { wall: true, chl: false, nuc: true } }
 ];
 const PARTS = { wall: ['세포벽', '칸을 나누는 굵은 선'], chl: ['엽록체', '초록 알갱이'], nuc: ['핵', '물든 점'] };
 const FOUND = {
   mouth: { nuc: '<b>핵</b>을 찾았어요<small>메틸렌블루로 물들어 진한 파란 점으로 보여요</small>', wall: '맞아요. <b>세포벽이 없어요</b><small>가는 테두리만 있고, 세포마다 모양이 제각각이에요</small>', chl: '맞아요. <b>엽록체가 없어요</b><small>초록 알갱이가 하나도 없어요</small>' },
   plain: { wall: '<b>세포벽</b>을 찾았어요<small>굵은 선이 칸을 나누어, 네모 칸이 벽돌처럼 나란해요</small>', chl: '<b>엽록체</b>를 찾았어요<small>물들이지 않아도 원래 초록색이에요</small>', nuc: '맞아요. 핵은 <b>물들이지 않아 안 보여요</b><small>없는 것이 아니에요. 「검정말잎 물들임」을 눌러 봐요</small>' },
-  dyed: { wall: '<b>세포벽</b>을 찾았어요<small>물들이기 전과 칸 모양이 같아요</small>', chl: '<b>엽록체</b>를 찾았어요<small>염색액 때문에 초록색이 조금 옅어졌어요</small>', nuc: '<b>핵</b>을 찾았어요<small>아세트산 카민으로 물들어 붉은 점으로 보여요</small>' }
+  dyed: { wall: '<b>세포벽</b>을 찾았어요<small>물들이기 전과 칸 모양이 같아요</small>', chl: '맞아요. <b>초록 알갱이가 안 보여요</b><small>엽록체가 없어진 것이 아니에요. 염색액이 초록빛을 뺀 거예요</small>', nuc: '<b>핵</b>을 찾았어요<small>아세트산 카민으로 물들어 붉은 점으로 보여요</small>' }
 };
 const LOOK = { wall: '칸과 칸 사이의 굵은 선을 눌러 봐요', chl: '칸 속의 초록 알갱이를 눌러 봐요', nuc: { mouth: '세포 가운데쯤의 진한 파란 점을 눌러 봐요', dyed: '칸 속의 붉은 점을 눌러 봐요' } };
 const marks = { mouth: {}, plain: {}, dyed: {} };
@@ -611,6 +611,7 @@ $('#scope').addEventListener('click', e => {
   if (Math.hypot(p.x - C, p.y - C) > R) return;
   const s = SAMPLES[si], m = marks[s.k], h = s.k === 'mouth' ? hitMouth(p.x, p.y) : hitLeaf(p.x, p.y, s.k === 'dyed');
   if (h.k === 'mem') { corner(m, 'mem', h); sfx.pop(); scopeDraw(); say($('#m1'), '가는 테두리는 <b>세포막</b> 자리예요<small>잎 세포에서 칸을 나누는 굵은 선과 굵기를 견주어 봐요</small>'); return; }
+  if (h.k === 'chl' && !s.has.chl) { sfx.pop(); say($('#m1'), '초록빛이 빠진 <b>엽록체</b> 자리예요<small>초록 알갱이로 보이나요? 안 보이면 「안 보여요」를 눌러요</small>'); return; }
   if (PARTS[h.k]) { const first = !m[h.k]; corner(m, h.k, h); first ? sfx.good() : sfx.pop(); if (first) burst(e.clientX, e.clientY, 14, true); scopeDraw(); say($('#m1'), FOUND[s.k][h.k], 'good'); return; }
   sfx.pop();
   say($('#m1'), h.k === 'out' ? '여기는 세포가 없는 빈 곳이에요<small>세포를 눌러 봐요</small>' : `여기는 세포 속이에요<small>${s.k === 'mouth' ? '옅은 파랑으로 물들었어요. 더 진한 점을 찾아봐요' : '선이나 알갱이를 눌러 봐요'}</small>`);
@@ -620,12 +621,12 @@ $('#scope').addEventListener('click', e => {
 const REC = {
   t2: { head: ['찾을 것', '내 입안 세포', '검정말잎 세포'], w: ['있음', '없음'], rows: [['wall', '없음', '있음'], ['chl', '없음', '있음'], ['nuc', '있음', '있음']],
     tip: { wall1: '입안 세포의 테두리는 가늘어요. 칸을 나누는 굵은 선인지 잎 세포와 견주어 봐요', wall2: '검정말잎의 칸과 칸 사이를 다시 봐요', chl1: '입안 세포에 초록 알갱이가 있는지 다시 봐요', chl2: '검정말잎의 칸 속을 다시 봐요', nuc1: '입안 세포 속 진한 파란 점을 다시 봐요', nuc2: '「검정말잎 물들임」을 봐요. 물든 점이 있나요?' } },
-  t3: { head: ['찾을 것', '잎 그대로', '잎 물들임'], w: ['보임', '안 보임'], rows: [['chl', '보임', '보임'], ['nuc', '안 보임', '보임']],
-    tip: { chl1: '「검정말잎 그대로」의 칸 속을 다시 봐요', chl2: '색이 조금 옅어져도 알갱이가 보이는지 다시 봐요', nuc1: '「검정말잎 그대로」에 물든 점이 있는지 다시 봐요', nuc2: '「검정말잎 물들임」에서 붉은 점을 찾아봐요' } }
+  t3: { head: ['찾을 것', '잎 그대로', '잎 물들임'], w: ['보임', '안 보임'], rows: [['chl', '보임', '안 보임'], ['nuc', '안 보임', '보임']], flip: true,
+    tip: { chl1: '「검정말잎 그대로」의 칸 속을 다시 봐요', chl2: '「검정말잎 물들임」의 알갱이가 아직 초록색인지 다시 봐요', nuc1: '「검정말잎 그대로」에 물든 점이 있는지 다시 봐요', nuc2: '「검정말잎 물들임」에서 붉은 점을 찾아봐요' } }
 };
 let recOk = 0; const REC_ALL = 11;
 for (const [id, T] of Object.entries(REC)) {
-  $('#' + id).innerHTML = `<thead><tr>${T.head.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${T.rows.map(r => `<tr><th scope="row">${PARTS[r[0]][0]}<small>${PARTS[r[0]][1]}</small></th>${[1, 2].map(c => `<td><div class="yn" data-a="${r[c]}" data-t="${r[0]}${c}">${T.w.map(w => `<button>${w}</button>`).join('')}</div></td>`).join('')}</tr>`).join('')}</tbody>`;
+  $('#' + id).innerHTML = `<thead><tr>${T.head.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${T.rows.map(r => `<tr><th scope="row">${PARTS[r[0]][T.flip ? 1 : 0]}<small>${PARTS[r[0]][T.flip ? 0 : 1]}</small></th>${[1, 2].map(c => `<td><div class="yn" data-a="${r[c]}" data-t="${r[0]}${c}">${T.w.map(w => `<button>${w}</button>`).join('')}</div></td>`).join('')}</tr>`).join('')}</tbody>`;
   $$(`#${id} .yn button`).forEach(b => b.onclick = () => recPick(b, b.textContent === b.parentNode.dataset.a, T.tip[b.parentNode.dataset.t]));
 }
 $$('#cnt button').forEach(b => b.onclick = () => recPick(b, b.dataset.c === '2', '표에서 입안 세포는 없음, 잎 세포는 있음인 줄을 세어 봐요', '맞아요. <b>세포벽 · 엽록체</b> 2가지예요'));
